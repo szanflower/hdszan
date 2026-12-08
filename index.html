@@ -220,6 +220,11 @@ button{font:inherit;cursor:pointer}
           var b=el('button','btn ghost','Simpan '+(it.outs.length>1?'bagian '+o.part+' ':'')+'('+fmt(o.blob.size)+')');
           b.addEventListener('click',function(){save(o)});
           outs.appendChild(b);
+          if(!(window.claude&&window.claude.use)&&navigator.canShare){
+            var w=el('button','btn','Kirim ke WhatsApp'+(it.outs.length>1?' (bagian '+o.part+')':''));
+            w.addEventListener('click',function(){shareWA(o)});
+            outs.appendChild(w);
+          }
         });
         body.appendChild(outs);
       }
@@ -235,6 +240,18 @@ button{font:inherit;cursor:pointer}
   }
   function setProgress(it,p){
     it.progress=p;var b=document.getElementById('bar-'+it.id);if(b)b.style.width=Math.round(p*100)+'%';
+  }
+
+  /* Membuka menu bagikan ponsel dengan file sudah terlampir. Pengguna memilih WhatsApp dan Status sendiri. */
+  async function shareWA(o){
+    try{
+      var f=new File([o.blob],o.name,{type:o.blob.type});
+      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}
+      toast('Browser ini belum bisa membagikan file. Simpan dulu, lalu unggah dari galeri.');
+    }catch(e){
+      if(e&&e.name==='AbortError')return;
+      toast('Menu bagikan gagal dibuka. Simpan dulu, lalu unggah dari galeri.');
+    }
   }
 
   async function save(o){
