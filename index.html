@@ -3,26 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Status HD</title>
+<meta name="theme-color" content="#070B1A">
+<title>HDS Zan</title>
 <style>
-/* Layout: satu kolom, alat di atas, daftar hasil di bawah. Bingkai 9:16 jadi penanda subjek. */
+/* Layout: halaman kreator satu kolom, beranda modul di atas, alat di bawah, gelap navy. */
 :root{
-  --bg:#F3F6F5; --surface:#FFFFFF; --ink:#0F1F1B; --muted:#55645F; --line:#D5DFDB;
-  --accent:#0A7D5F; --accent-ink:#FFFFFF; --warn:#7A4E00; --warn-bg:#FFF1D6; --err:#A12A2A;
+  --bg:#070B1A; --surface:#0E1530; --ink:#E8EEFF; --muted:#9AA6C8; --line:#222C52;
+  --accent:#4F9CFF; --accent-ink:#04122B; --warn:#F0C36A; --warn-bg:#2A2208; --err:#FF8D8D;
   --font-display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0C1513; --surface:#131F1C; --ink:#E6F0EC; --muted:#9AB0A9; --line:#25352F;
-    --accent:#3FD0A1; --accent-ink:#06241B; --warn:#F0C36A; --warn-bg:#2A2208; --err:#FF8D8D;
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0C1513; --surface:#131F1C; --ink:#E6F0EC; --muted:#9AB0A9; --line:#25352F;
-  --accent:#3FD0A1; --accent-ink:#06241B; --warn:#F0C36A; --warn-bg:#2A2208; --err:#FF8D8D;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -79,25 +69,106 @@ button{font:inherit;cursor:pointer}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:8px;font-size:14px;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.show{opacity:1}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font:700 1.05rem/1 var(--font-display);letter-spacing:.01em}
+.brand b{color:var(--accent)}
+.nav{display:flex;gap:16px;font-size:14px}
+.nav a{color:var(--muted);text-decoration:none}
+.nav a:hover{color:var(--ink)}
+.hero{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding-block:12px}
+.hero>div{min-width:0}
+.tag{font:600 12px/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.hero h1{font-size:clamp(2rem,7vw,3.2rem)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font:12px/1 var(--font-mono);border:1px solid var(--line);border-radius:6px;padding:6px 9px;color:var(--muted)}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+a.btn{text-decoration:none;display:inline-block}
+.ph{width:132px;aspect-ratio:9/16;border:2px solid var(--accent);border-radius:18px;display:grid;place-items:center;text-align:center;font:600 13px/1.4 var(--font-mono);color:var(--accent);background:var(--surface)}
+.mods{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.mod{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.mod .tag{margin:0}
+.mod ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:14px}
+.mod li::before{content:"\2713";color:var(--accent);margin-right:8px}
+.free{display:inline-block;font:600 12px/1 var(--font-mono);background:var(--accent);color:var(--accent-ink);padding:5px 8px;border-radius:5px;align-self:flex-start}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.contact[hidden]{display:none}
+footer{color:var(--muted);font-size:13px;text-align:center;padding-top:8px}
+@media (max-width:520px){.hero{grid-template-columns:1fr}.ph{width:96px}}
+
+.sec{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.sec ul,.sec ol{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:6px}
+.sec ul li::marker,.sec ol li::marker{color:var(--accent)}
+pre{margin:0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow-x:auto;font:12px/1.5 var(--font-mono);color:var(--ink)}
+.badge{align-self:flex-start;font:600 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--warn);background:var(--warn-bg);padding:5px 8px;border-radius:5px}
+html{scroll-behavior:smooth}body{margin:0}img{max-width:100%}[hidden]{display:none!important}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
-
-<style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 <main class="wrap">
-  <header class="head">
-    <div class="frame" aria-hidden="true">1080<br>×<br>1920</div>
+  <div class="top">
+    <div class="brand">HDS <b>Zan</b></div>
+    <nav class="nav"><a href="#modul">Modul</a><a href="#alat">Alat</a><a href="#extension">Extension</a><a href="#hdr">SDR ke HDR</a><a href="#rapikan">Rapikan video</a><a href="#kontak" id="nav-kontak" hidden>Kontak</a></nav>
+  </div>
+
+  <header class="hero">
     <div>
-      <h1>Status HD</h1>
-      <p class="lead">Siapkan foto dan video agar pas ukuran status WhatsApp (9:16, 1080×1920) sebelum diunggah. File diproses di perangkat Anda dan tidak dikirim ke server mana pun.</p>
+      <div class="tag">Kreator tech untuk status WhatsApp dan TikTok</div>
+      <h1>Status WhatsApp dan TikTok tetap tajam</h1>
+      <p class="lead">Ubah foto dan video ke ukuran 9:16 yang pas sebelum diunggah ke status WhatsApp atau TikTok. Berjalan di browser, file tidak pernah dikirim ke server.</p>
+      <div class="chips"><span class="chip">9:16</span><span class="chip">1080×1920</span><span class="chip">MP4 H.264</span><span class="chip">30 / 60 fps</span><span class="chip">30 detik per status</span></div>
+      <div class="cta">
+        <a class="btn" href="#alat">Mulai sekarang</a>
+        <span class="free">Gratis · tanpa token · tanpa login</span>
+      </div>
     </div>
+    <div class="ph" aria-hidden="true">1080<br>×<br>1920</div>
   </header>
 
-  <p class="note">WhatsApp tetap menyandikan ulang setiap status. Alat ini tidak bisa mematikan kompresi itu. Yang bisa dilakukan: memberi file yang sudah berukuran dan berformat sama dengan yang diminta WhatsApp, sehingga tidak diperkecil dua kali dan hasilnya jauh lebih tajam.</p>
+  <p class="note">WhatsApp dan TikTok tetap menyandikan ulang setiap unggahan, dan hal itu tidak bisa dimatikan. Alat di bawah menyiapkan file agar tidak diperkecil dua kali, sehingga hasilnya lebih tajam daripada file mentah.</p>
+
+  <section id="modul" class="mods" aria-label="Modul">
+    <article class="mod">
+      <div class="tag">Foto</div>
+      <h2>Foto HD</h2>
+      <ul><li>Diubah ke 1080×1920</li><li>JPG kualitas 95%</li><li>Muat utuh atau isi penuh</li></ul>
+    </article>
+    <article class="mod">
+      <div class="tag">Video</div>
+      <h2>Video HD</h2>
+      <ul><li>MP4 H.264 dengan suara</li><li>Tiga pilihan kualitas</li><li>Resolusi 1080×1920 atau 720×1280</li></ul>
+    </article>
+    <article class="mod">
+      <div class="tag">TikTok</div>
+      <h2>TikTok HD</h2>
+      <ul><li>1080×1920 dengan bitrate tinggi</li><li>Pilihan 30 atau 60 fps</li><li>Tanpa pemotongan 30 detik</li></ul>
+    </article>
+    <article class="mod">
+      <div class="tag">Extension</div>
+      <h2>Extension TikTok</h2>
+      <ul><li>Chrome dan Kiwi Browser</li><li>Menyiapkan video di TikTok Studio</li><li>Eksperimental</li></ul>
+    </article>
+    <article class="mod">
+      <div class="tag">Komputer</div>
+      <h2>SDR ke HDR</h2>
+      <ul><li>HEVC 10-bit HLG lewat FFmpeg</li><li>Berjalan offline</li><li>Bukan HDR asli</li></ul>
+    </article>
+    <article class="mod">
+      <div class="tag">Komputer</div>
+      <h2>Rapikan Video</h2>
+      <ul><li>Remux tanpa encode ulang</li><li>HD 60 fps atau 30 fps</li><li>Bisa diseret banyak video sekaligus</li></ul>
+    </article>
+    <article class="mod">
+      <div class="tag">Otomatis</div>
+      <h2>Potong 30 detik</h2>
+      <ul><li>Video panjang dibagi per status</li><li>Kirim bagian satu per satu</li><li>Tombol Kirim ke WhatsApp di ponsel</li></ul>
+    </article>
+  </section>
 
   <p class="note" id="webm-note" hidden>Browser ini hanya bisa menyimpan video sebagai WebM, yang sering gagal diputar di WhatsApp. Buka halaman ini di Chrome versi terbaru di komputer atau Android agar hasilnya MP4.</p>
 
+  <h2 id="alat">Alat</h2>
   <label class="drop" id="drop">
     <strong>Pilih foto dan video</strong>
     <span>atau tarik file ke sini. Boleh banyak sekaligus.</span>
@@ -105,6 +176,14 @@ button{font:inherit;cursor:pointer}
   </label>
 
   <section class="panel" aria-label="Pengaturan">
+    <fieldset class="field">
+      <legend>Tujuan</legend>
+      <div class="seg" id="dest">
+        <label><input type="radio" name="dest" value="wa" checked><span>Status WhatsApp</span></label>
+        <label><input type="radio" name="dest" value="tt"><span>TikTok</span></label>
+      </div>
+      <p class="hint" id="desthint"></p>
+    </fieldset>
     <fieldset class="field">
       <legend>Bentuk bingkai</legend>
       <div class="seg" id="fit">
@@ -128,7 +207,15 @@ button{font:inherit;cursor:pointer}
         <label><input type="radio" name="res" value="1080" checked><span>1080×1920</span></label>
         <label><input type="radio" name="res" value="720"><span>720×1280</span></label>
       </div>
-      <label class="check"><input type="checkbox" id="split" checked><span>Potong video panjang menjadi bagian 30 detik, sesuai batas satu status.</span></label>
+      <label class="check" id="split-wrap"><input type="checkbox" id="split" checked><span>Potong video panjang menjadi bagian 30 detik, sesuai batas satu status.</span></label>
+    </fieldset>
+    <fieldset class="field" id="fps-field" hidden>
+      <legend>Frame rate</legend>
+      <div class="seg">
+        <label><input type="radio" name="fps" value="30" checked><span>30 fps</span></label>
+        <label><input type="radio" name="fps" value="60"><span>60 fps</span></label>
+      </div>
+      <p class="hint">Pilih 60 fps hanya jika video aslinya 60 fps. Kalau tidak, frame diulang dan ukuran file membesar.</p>
     </fieldset>
   </section>
 
@@ -150,13 +237,87 @@ button{font:inherit;cursor:pointer}
       <li>Jangan pangkas atau edit lagi di editor WhatsApp. Setiap edit memicu satu kali kompresi tambahan.</li>
       <li>Simpan hasil di galeri, lalu pilih file itu langsung saat membuat status.</li>
       <li>Cek Pengaturan, Penyimpanan dan data, Kualitas unggah media, lalu pilih HD bila opsinya ada di versi Anda. Efeknya pada status bisa berbeda antar versi.</li>
+      <li>Untuk TikTok, unggah lewat aplikasi TikTok dari galeri, lalu cek pengaturan unggah kualitas tinggi jika opsinya ada di versi Anda.</li>
+      <li>60 fps hanya berarti jika video aslinya 60 fps. Kalau tidak, frame hanya diulang dan ukuran file membesar tanpa menambah ketajaman.</li>
+      <li>TikTok juga menyandikan ulang video. Bitrate lebih tinggi memberi bahan yang lebih baik, tetapi tidak menjamin hasil bebas kompresi.</li>
       <li>Video yang gelap atau penuh gerakan (hujan, percikan, kembang api) paling cepat pecah. Itu sifat kompresi, bukan kesalahan file Anda.</li>
     </ul>
   </section>
+
+
+  <section class="sec" id="extension">
+    <span class="badge">Eksperimental</span>
+    <div class="tag" style="margin:0">Extension official · Chrome dan Kiwi Browser</div>
+    <h2>Versi Extension</h2>
+    <p class="lead" style="margin:0">Menyiapkan video langsung saat Anda memilihnya di halaman unggah TikTok Studio, sebelum video terkirim.</p>
+    <ul>
+      <li>Menangkap video yang dipilih lewat tombol Pilih file di tiktok.com</li>
+      <li>Mengubah ke 1080×1920 dengan bitrate 6, 10, atau 16 Mbps dan pilihan 30 atau 60 fps</li>
+      <li>Setiap video bisa dilewati dengan satu ketukan</li>
+    </ul>
+    <p class="hint">Batas yang perlu diketahui: video diproses real time dan tab harus tetap terbuka. Tarik dan lepas file tidak ditangkap. Extension bisa berhenti bekerja kalau TikTok mengubah halaman unggahnya. TikTok tetap menyandikan ulang video, jadi hasil bebas kompresi tidak dijamin.</p>
+    <ol>
+      <li>Unduh file ZIP di bawah, lalu ekstrak.</li>
+      <li>Chrome: buka <code>chrome://extensions</code>, aktifkan Developer mode, pilih Load unpacked, lalu pilih folder hasil ekstrak.</li>
+      <li>Kiwi Browser: buka <code>kiwi://extensions</code>, aktifkan Developer mode, pilih file ZIP-nya.</li>
+    </ol>
+    <div class="cta" style="margin:0"><a class="btn" href="HDS-Zan-TikTok-Prep.zip" download>Unduh extension (ZIP)</a></div>
+  </section>
+
+  <section class="sec" id="hdr">
+    <span class="badge">Komputer · Offline</span>
+    <div class="tag" style="margin:0">SDR to HDR converter</div>
+    <h2>SDR ke HDR (HLG 10-bit)</h2>
+    <p class="lead" style="margin:0">Mengubah video SDR biasa menjadi HEVC 10-bit dengan penanda HLG, lewat FFmpeg di komputer Windows. Tidak ada yang diunggah ke mana pun.</p>
+    <ul>
+      <li>Keluaran HEVC 10-bit, BT.2020, transfer HLG (ARIB STD-B67)</li>
+      <li>Seret video ke file .bat, hasilnya muncul di folder yang sama dengan nama "... HLG.mp4"</li>
+      <li>Suara disalin tanpa diubah</li>
+    </ul>
+    <p class="hint">Ini bukan HDR asli. Kamera merekam video SDR tanpa data kecerahan tambahan, jadi tidak ada detail baru yang muncul. Videonya hanya diberi format HDR dan tampil lebih terang di layar yang mendukung HLG. Pakai hanya untuk video SDR, jangan untuk video yang sudah HDR. Platform seperti TikTok atau WhatsApp bisa tetap mengubah hasilnya saat diunggah.</p>
+    <ol>
+      <li>Pasang FFmpeg dari ffmpeg.org dan pastikan perintah <code>ffmpeg</code> bisa dijalankan di Command Prompt.</li>
+      <li>Unduh file .bat di bawah. Windows mungkin memberi peringatan untuk file .bat, dan itu normal. Isinya hanya satu perintah FFmpeg yang bisa Anda baca di bawah.</li>
+      <li>Seret satu atau beberapa video ke file .bat tersebut.</li>
+    </ol>
+    <pre>ffmpeg -i video.mp4 -vf "zscale=tin=bt709:min=bt709:pin=bt709:rin=limited:t=linear:npl=100,format=gbrpf32le,zscale=p=bt2020,zscale=t=arib-std-b67:m=bt2020nc:r=limited,format=yuv420p10le" -c:v libx265 -crf 18 -preset medium -tag:v hvc1 -x265-params "colorprim=bt2020:transfer=arib-std-b67:colormatrix=bt2020nc:range=limited" -c:a copy "video HLG.mp4"</pre>
+    <div class="cta" style="margin:0"><a class="btn" href="SDR-ke-HDR.bat" download>Unduh SDR-ke-HDR.bat</a></div>
+  </section>
+
+  <section class="sec" id="rapikan">
+    <span class="badge">Komputer · Offline</span>
+    <div class="tag" style="margin:0">Encoding dan container</div>
+    <h2>Rapikan Video</h2>
+    <p class="lead" style="margin:0">Satu file .bat dengan tiga mode untuk menyiapkan video sebelum diunggah. Berjalan offline lewat FFmpeg di komputer Windows.</p>
+    <ul>
+      <li><b>Mode 1, rapikan saja:</b> memindahkan video ke container MP4 yang bersih tanpa encode ulang, jadi kualitas tidak turun</li>
+      <li><b>Mode 2, HD 60 fps:</b> 1080×1920 dengan bitrate tinggi. Pakai hanya untuk video yang memang direkam 60 fps</li>
+      <li><b>Mode 3, HD 30 fps:</b> 1080×1920 dengan bitrate tinggi, cocok untuk status WhatsApp</li>
+    </ul>
+    <p class="hint">Container adalah bungkus file (MP4), encoding adalah cara video dikompres (H.264). Mode 1 hanya mengubah bungkusnya, mode 2 dan 3 menyandikan ulang isinya. TikTok dan WhatsApp tetap menyandikan ulang setiap unggahan, jadi hasil bebas kompresi tidak dijamin. Bandingkan hasil tiap mode di ponsel Anda.</p>
+    <ol>
+      <li>Pasang FFmpeg lewat perintah <code>winget install Gyan.FFmpeg</code> di Command Prompt, lalu buka ulang jendelanya.</li>
+      <li>Unduh file .bat di bawah dan simpan di mana saja, misalnya Desktop.</li>
+      <li>Seret satu atau beberapa video ke ikon .bat, lalu ketik 1, 2, atau 3.</li>
+      <li>Ambil hasilnya di folder yang sama dengan video asli.</li>
+    </ol>
+    <div class="cta" style="margin:0"><a class="btn" href="Rapikan-Video.bat" download>Unduh Rapikan-Video.bat</a></div>
+  </section>
+
+  <section class="contact" id="kontak" hidden>
+    <h2>Bingung memilih pengaturan?</h2>
+    <p class="lead" style="margin:0">Tanyakan langsung lewat WhatsApp.</p>
+    <a class="btn" id="wa" href="#">Chat WhatsApp</a>
+  </section>
+
+  <footer>© 2026 HDS Zan. Semua hak dilindungi.</footer>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* Isi nomor WhatsApp (format 628xxxxxxxxxx) agar bagian Kontak muncul. Kosongkan untuk menyembunyikannya. */
+var WA_NUMBER="";
+(function(){if(!WA_NUMBER)return;var a=document.getElementById("wa");a.href="https://wa.me/"+WA_NUMBER;document.getElementById("kontak").hidden=false;document.getElementById("nav-kontak").hidden=false})();
 (function(){
   var $=function(s){return document.querySelector(s)};
   var items=[],busy=false,nextId=1,dl=null,dlTried=false;
@@ -172,12 +333,22 @@ button{font:inherit;cursor:pointer}
   function safeBase(n){var b=n.replace(/\.[^.]+$/,'').replace(/[^\p{L}\p{N} ._-]/gu,'').trim();return b||'status'}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 
+  var PRESET={wa:['2500000','4000000','6000000'],tt:['6000000','10000000','16000000']};
   function qhint(){
-    var b=+val('q');
-    $('#qhint').textContent='Sekitar '+(b/1e6).toFixed(1)+' Mbps. Satu bagian 30 detik kira-kira '+fmt(b*30/8)+'.';
+    var b=+val('q'),tt=val('dest')==='tt';
+    $('#qhint').textContent='Sekitar '+(b/1e6).toFixed(1)+' Mbps. '+(tt?'Satu menit kira-kira '+fmt(b*60/8)+'. Video panjang diproses real time dan hasilnya bisa besar, jadi pakai Seimbang untuk video di atas beberapa menit.':'Satu bagian 30 detik kira-kira '+fmt(b*30/8)+'.');
+  }
+  function applyDest(){
+    var tt=val('dest')==='tt',p=PRESET[tt?'tt':'wa'];
+    document.querySelectorAll('input[name="q"]').forEach(function(i,k){i.value=p[k]});
+    $('#fps-field').hidden=!tt;
+    $('#split-wrap').hidden=tt;
+    $('#desthint').textContent=tt?'Video tidak dipotong dan memakai bitrate lebih tinggi.':'Video dipotong per 30 detik sesuai batas satu status.';
+    qhint();
   }
   document.querySelectorAll('input[name="q"]').forEach(function(i){i.addEventListener('change',qhint)});
-  qhint();
+  document.querySelectorAll('input[name="dest"]').forEach(function(i){i.addEventListener('change',applyDest)});
+  applyDest();
 
   function addFiles(list){
     var added=0;
@@ -221,7 +392,7 @@ button{font:inherit;cursor:pointer}
           b.addEventListener('click',function(){save(o)});
           outs.appendChild(b);
           if(!(window.claude&&window.claude.use)&&navigator.canShare){
-            var w=el('button','btn','Kirim ke WhatsApp'+(it.outs.length>1?' (bagian '+o.part+')':''));
+            var w=el('button','btn',(it.dest==='tt'?'Bagikan ke TikTok':'Kirim ke WhatsApp')+(it.outs.length>1?' (bagian '+o.part+')':''));
             w.addEventListener('click',function(){shareWA(o)});
             outs.appendChild(w);
           }
@@ -316,7 +487,7 @@ button{font:inherit;cursor:pointer}
   async function doVideo(it){
     if(!mime)throw new Error('Browser ini tidak bisa menyandikan video. Coba Chrome terbaru.');
     var R=val('res')==='720'?[720,1280]:[1080,1920],W=R[0],H=R[1];
-    var bps=+val('q'),mode=val('fit'),split=$('#split').checked;
+    var bps=+val('q'),mode=val('fit'),tt=it.dest==='tt',split=!tt&&$('#split').checked,fps=tt?+val('fps'):30;
     var v=document.createElement('video');
     v.src=it.src;v.playsInline=true;v.preload='auto';v.volume=1;
     await once(v,'loadedmetadata');
@@ -334,7 +505,7 @@ button{font:inherit;cursor:pointer}
       var start=s*segLen,end=Math.min(dur,start+segLen);
       v.currentTime=start;await once(v,'seeked');
       drawFit(x,v,v.videoWidth,v.videoHeight,W,H,mode);
-      var stream=c.captureStream(30);
+      var stream=c.captureStream(fps);
       if(dest)dest.stream.getAudioTracks().forEach(function(t){stream.addTrack(t)});
       var rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:bps,audioBitsPerSecond:128000});
       var chunks=[];rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
@@ -363,7 +534,7 @@ button{font:inherit;cursor:pointer}
     if(busy)return;busy=true;render();
     for(var k=0;k<items.length;k++){
       var it=items[k];if(it.state!=='wait')continue;
-      it.state='work';it.progress=0;render();
+      it.state='work';it.progress=0;it.dest=val('dest');render();
       try{if(it.kind==='image')await doImage(it);else await doVideo(it);it.state='done'}
       catch(e){it.state='error';it.msg=(e&&e.message)||'Gagal diproses.'}
       render();
@@ -374,6 +545,5 @@ button{font:inherit;cursor:pointer}
   render();
 })();
 </script>
-
 </body>
 </html>
